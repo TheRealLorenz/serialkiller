@@ -1,0 +1,18 @@
+[package]
+name = "serialkiller"
+version = "0.0.1"
+authors = ["TheRealLorenz <lollobellina@gmail.com>"]
+license = "MIT"
+description = "A serial monitor that slays"
+readme = "README.md"
+homepage = "https://github.com/TheRealLorenz/serialkiller.git"
+repository = "https://github.com/TheRealLorenz/serialkiller.git"
+keywords = ['cli', "tui", "serial", "monitor", "serialmonitor"]
+categories = ["command-line-utilities"]
+edition = "2024"
+
+[dependencies]
+clap = { version = "4.5.53", features = ["derive"] }
+ratatui = "0.29.0"
+serialport = "4.8.1"
+tui-input = "0.14.0"
