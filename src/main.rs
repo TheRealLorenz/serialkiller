@@ -12,6 +12,7 @@ use serialport::SerialPort;
 use tui_input::{Input, backend::crossterm::EventHandler};
 
 mod serialmock;
+mod xxd;
 
 #[derive(Debug, Parser)]
 struct Args {
@@ -81,11 +82,9 @@ fn render_input(frame: &mut Frame, context: &Context, area: Rect) {
 fn render_output(frame: &mut Frame, context: &Context, area: Rect) {
     let content = match context.output_mode {
         OutputMode::Utf8 => {
-            std::str::from_utf8(&context.rx_buffer).unwrap_or("Unable to decode utf-8".into())
+            String::from_utf8(context.rx_buffer.clone()).unwrap_or("Unable to decode utf-8".into())
         }
-        OutputMode::Hex => {
-            todo!()
-        }
+        OutputMode::Hex => xxd::dump(&context.rx_buffer),
     };
 
     let main_text = Paragraph::new(content).block(Block::bordered());

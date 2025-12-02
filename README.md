@@ -14,7 +14,7 @@ provides the ruthless efficiency you need without leaving your keyboard.
   - Raw Mode: Send keystrokes immediately as you type them (perfect for shell interactions).
 - 👀 Multi-View Output:
   - UTF-8: Standard text decoding.
-  - Hex Dump: (WIP) View the raw soul of your data.
+  - Hex Dump: View the raw soul of your data.
 - 🚀 Rust Reliability: Memory safe, fast, and cross-platform.
 
 ## 📦 Installation
