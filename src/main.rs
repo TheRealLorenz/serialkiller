@@ -30,7 +30,7 @@ enum InputMode {
 }
 
 #[derive(Default)]
-enum OutputMode {
+enum ViewMode {
     #[default]
     Utf8,
     Hex,
@@ -45,7 +45,7 @@ struct Context {
     input: Input,
     input_mode: InputMode,
 
-    output_mode: OutputMode,
+    view_mode: ViewMode,
 }
 
 impl Context {
@@ -59,7 +59,7 @@ impl Context {
             input: Input::default(),
             input_mode: InputMode::default(),
 
-            output_mode: OutputMode::default(),
+            view_mode: ViewMode::default(),
         }
     }
 }
@@ -80,11 +80,11 @@ fn render_input(frame: &mut Frame, context: &Context, area: Rect) {
 }
 
 fn render_output(frame: &mut Frame, context: &Context, area: Rect) {
-    let content = match context.output_mode {
-        OutputMode::Utf8 => {
+    let content = match context.view_mode {
+        ViewMode::Utf8 => {
             String::from_utf8(context.rx_buffer.clone()).unwrap_or("Unable to decode utf-8".into())
         }
-        OutputMode::Hex => xxd::dump(&context.rx_buffer),
+        ViewMode::Hex => xxd::dump(&context.rx_buffer),
     };
 
     let main_text = Paragraph::new(content).block(Block::bordered());
@@ -121,17 +121,17 @@ fn update(context: &mut Context) -> io::Result<()> {
                             context.running = false;
                             return Ok(());
                         }
-                        KeyCode::Char('r') => {
+                        KeyCode::Char('i') => {
                             context.input_mode = match context.input_mode {
                                 InputMode::Raw => InputMode::Buffered,
                                 InputMode::Buffered => InputMode::Raw,
                             };
                             return Ok(());
                         }
-                        KeyCode::Char('x') => {
-                            context.output_mode = match context.output_mode {
-                                OutputMode::Utf8 => OutputMode::Hex,
-                                OutputMode::Hex => OutputMode::Utf8,
+                        KeyCode::Char('o') => {
+                            context.view_mode = match context.view_mode {
+                                ViewMode::Utf8 => ViewMode::Hex,
+                                ViewMode::Hex => ViewMode::Utf8,
                             };
                             return Ok(());
                         }
