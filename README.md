@@ -52,9 +52,10 @@ serialkiller <PORT_PATH> [-b <BAUD_RATE>]
 
 Once inside the interface, keep your hands on the keyboard:
 
-| Key Combination | Action | Description |
-| - | -| -|
-|Ctrl + C| Quit| Terminates the connection and kills the app.|
-|Ctrl + I| Toggle Input| Switch between Buffered (Edit > Send) and Raw (Send chars immediately).|
-|Ctrl + V|Toggle View| Switch output display between UTF-8 text and Hex dump.|
-|Enter|Send| Sends the buffer (Buffered mode) or CR/LF (Raw mode).|
+| Key Combination | Action       | Description                                                             |
+|-                |-             |-                                                                        |
+| Ctrl + C        | Quit         | Terminates the connection and kills the app.                            |
+| Ctrl + I        | Toggle Input | Switch between Buffered (Edit > Send) and Raw (Send chars immediately). |
+| Ctrl + V        | Toggle View  | Switch output display between UTF-8 text and Hex dump.                  |
+| Ctrl + X        | Clear screen | Switch output display between UTF-8 text and Hex dump.                  |
+| Enter           | Send         | Sends the buffer (Buffered mode) or CR/LF (Raw mode).                   |

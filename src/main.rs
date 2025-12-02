@@ -135,6 +135,10 @@ fn update(context: &mut Context) -> io::Result<()> {
                             };
                             return Ok(());
                         }
+                        KeyCode::Char('x') => {
+                            context.rx_buffer.clear();
+                            return Ok(());
+                        }
                         _ => {}
                     }
                 }
